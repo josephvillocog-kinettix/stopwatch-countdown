@@ -12,21 +12,43 @@ import { useState } from "react";
 import Tabs, { TabType } from "./components/Tabs";
 import StopwatchView from "./components/StopwatchView";
 import CountdownView from "./components/CountdownView";
+import BackgroundManager, { Tribe } from "./components/BackgroundManager";
+import TribeFlankers from "./components/TribeFlankers";
 import { motion, AnimatePresence } from "motion/react";
 import { Sparkles } from "lucide-react";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>("stopwatch");
+  const [isTimerActive, setIsTimerActive] = useState(false);
+  const [activeTribe, setActiveTribe] = useState<Tribe | null>(null);
+  
+  const [selectedTribeId, setSelectedTribeId] = useState<string>(() => {
+    return localStorage.getItem("kinettix-active-tribe") || "guardians";
+  });
+
+  // Handle active tab change to reset active status temporarily
+  const handleTabChange = (tab: TabType) => {
+    setActiveTab(tab);
+    setIsTimerActive(false);
+  };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-between p-6 sm:p-8 md:p-12 font-sans overflow-hidden selection:bg-emerald-500/10 select-none">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-between p-6 sm:p-8 md:p-12 font-sans overflow-hidden selection:bg-emerald-500/10 select-none relative">
       
       {/* Decorative top header glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-40 bg-zinc-900/30 rounded-full blur-[80px] pointer-events-none" />
 
+      {/* Dynamic Tribe Background & Selector Layer */}
+      <BackgroundManager
+        onTribeChange={(t) => setActiveTribe(t)}
+        isTimerRunning={isTimerActive}
+        selectedTribeId={selectedTribeId}
+        onSelectTribe={setSelectedTribeId}
+      />
+
       {/* Elegant Tab Pivot Switcher */}
       <div className="relative w-full py-4 z-12">
-        <Tabs activeTab={activeTab} onChange={setActiveTab} />
+        <Tabs activeTab={activeTab} onChange={handleTabChange} />
       </div>
 
       {/* Main Feature Display Block */}
@@ -41,7 +63,7 @@ export default function App() {
               transition={{ type: "spring", stiffness: 350, damping: 28 }}
               className="w-full flex-1 flex flex-col"
             >
-              <StopwatchView />
+              <StopwatchView onRunningChange={setIsTimerActive} />
             </motion.div>
           ) : (
             <motion.div
@@ -52,10 +74,17 @@ export default function App() {
               transition={{ type: "spring", stiffness: 350, damping: 28 }}
               className="w-full flex-1 flex flex-col"
             >
-              <CountdownView />
+              <CountdownView onRunningChange={setIsTimerActive} />
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Side flanking opaque dancing tribe panels */}
+        <TribeFlankers
+          selectedTribeId={selectedTribeId}
+          onSelectTribe={setSelectedTribeId}
+          isTimerRunning={isTimerActive}
+        />
       </main>
 
       {/* Minimal Footer */}

@@ -8,10 +8,20 @@ interface Lap {
   splitTime: number; // Total accumulated time up to this lap
 }
 
-export default function StopwatchView() {
+interface StopwatchViewProps {
+  onRunningChange?: (running: boolean) => void;
+}
+
+export default function StopwatchView({ onRunningChange }: StopwatchViewProps) {
   const [isRunning, setIsRunning] = useState(false);
   const [elapsedTime, setElapsedTime] = useState(0); // in milliseconds
   const [laps, setLaps] = useState<Lap[]>([]);
+
+  useEffect(() => {
+    if (onRunningChange) {
+      onRunningChange(isRunning);
+    }
+  }, [isRunning, onRunningChange]);
   
   // Refs to calculate exact standard elapsed time (bypassing normal JS interval drifts)
   const timerRef = useRef<number | null>(null);

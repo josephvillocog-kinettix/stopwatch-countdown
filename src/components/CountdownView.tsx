@@ -4,13 +4,23 @@ import { motion, AnimatePresence } from "motion/react";
 import { startRepeatingAlert, stopRepeatingAlert } from "../utils/audio";
 import EmberShower from "./EmberShower";
 
-export default function CountdownView() {
+interface CountdownViewProps {
+  onRunningChange?: (running: boolean) => void;
+}
+
+export default function CountdownView({ onRunningChange }: CountdownViewProps) {
   const [inputSeconds, setInputSeconds] = useState<number>(60); // Default to 60s (1 min)
   const [remainingTime, setRemainingTime] = useState<number>(60000); // milliseconds
   const [initialDuration, setInitialDuration] = useState<number>(60000); // milliseconds
   const [isRunning, setIsRunning] = useState(false);
   const [isAlerting, setIsAlerting] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
+
+  useEffect(() => {
+    if (onRunningChange) {
+      onRunningChange(isRunning);
+    }
+  }, [isRunning, onRunningChange]);
 
   const timerRef = useRef<number | null>(null);
   const targetTimeRef = useRef<number>(0);
