@@ -122,7 +122,7 @@ export default function StopwatchView({ onRunningChange }: StopwatchViewProps) {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute inset-2 rounded-full border border-emerald-500/20"
+              className="absolute inset-2 rounded-full border border-orange-500/25"
             />
           )}
           <div className="absolute inset-0 rounded-full border border-gradient p-0.5" />
@@ -137,7 +137,7 @@ export default function StopwatchView({ onRunningChange }: StopwatchViewProps) {
             <span className="text-7xl sm:text-8xl md:text-9xl text-zinc-100 font-extralight tracking-tighter">
               {totalSeconds}
             </span>
-            <span className="text-4xl sm:text-5xl md:text-6xl text-emerald-400 font-light">
+            <span className="text-4xl sm:text-5xl md:text-6xl text-orange-400 font-light">
               .{formattedCentiseconds}
             </span>
             <span className="text-3xl sm:text-4xl md:text-5xl text-zinc-500 font-light ml-2 select-none pointer-events-none">s</span>
@@ -237,7 +237,7 @@ export default function StopwatchView({ onRunningChange }: StopwatchViewProps) {
                         <span
                           className={`text-[9px] font-display uppercase tracking-wider px-1.5 py-0.5 rounded ${
                             isFastest
-                              ? "bg-emerald-950/50 text-emerald-400 border border-emerald-900/30"
+                              ? "bg-orange-950/50 text-orange-400 border border-orange-900/30"
                               : "bg-rose-950/50 text-rose-400 border border-rose-900/30"
                           }`}
                         >
@@ -251,7 +251,7 @@ export default function StopwatchView({ onRunningChange }: StopwatchViewProps) {
                       {/* Interval delta */}
                       <span
                         className={`font-mono text-zinc-400 text-[11px] ${
-                          isFastest ? "text-emerald-400 font-medium" : isSlowest ? "text-rose-400 font-medium" : ""
+                          isFastest ? "text-orange-400 font-medium" : isSlowest ? "text-rose-400 font-medium" : ""
                         }`}
                       >
                         +{formatSeconds(lap.lapTime)}

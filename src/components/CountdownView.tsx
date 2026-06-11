@@ -170,7 +170,7 @@ export default function CountdownView({ onRunningChange }: CountdownViewProps) {
             cx="50"
             cy="50"
             r="45"
-            className={`fill-none ${isAlerting ? "stroke-amber-500" : isRunning ? "stroke-emerald-400" : "stroke-zinc-800"}`}
+            className={`fill-none ${isAlerting ? "stroke-amber-500" : isRunning ? "stroke-orange-500" : "stroke-zinc-800"}`}
             strokeWidth="1.25"
             strokeDasharray="282.6"
             animate={{ strokeDashoffset }}

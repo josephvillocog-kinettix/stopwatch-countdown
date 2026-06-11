@@ -103,7 +103,7 @@ export default function TribeFlankers({ selectedTribeId, onSelectTribe, isTimerR
   };
 
   const renderTribeCard = (tribe: Tribe, index: number) => {
-    const isSelected = tribe.id === selectedTribeId;
+    const isSelected = selectedTribeId === "all" || tribe.id === selectedTribeId;
     const dance = getDanceAnimation(index, isTimerRunning);
 
     return (
@@ -112,13 +112,13 @@ export default function TribeFlankers({ selectedTribeId, onSelectTribe, isTimerR
         id={`tribe-card-${tribe.id}`}
         onClick={() => onSelectTribe(tribe.id)}
         variants={{
-          hover: { scale: 1.08, zIndex: 30 }
+          hover: { scale: 1.1, zIndex: 30 }
         }}
         whileHover="hover"
         whileTap={{ scale: 0.95 }}
         animate={dance.animate}
         transition={dance.transition}
-        className={`relative w-28 sm:w-32 p-3 rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 border backdrop-blur-md select-none group ${
+        className={`relative w-24 sm:w-28 h-24 sm:h-28 p-2.5 rounded-2xl flex items-center justify-center cursor-pointer transition-all duration-300 border backdrop-blur-md select-none group ${
           isSelected
             ? "bg-zinc-900 border-amber-500/80 shadow-[0_0_20px_rgba(245,158,11,0.25)] text-white"
             : "bg-zinc-950/80 border-zinc-800/50 text-zinc-400 hover:text-white hover:border-zinc-700/80 hover:shadow-[0_0_15px_rgba(255,255,255,0.02)]"
@@ -133,7 +133,7 @@ export default function TribeFlankers({ selectedTribeId, onSelectTribe, isTimerR
         )}
 
         {/* Fully Opaque Tribe Logo */}
-        <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center mb-1.5 pointer-events-none">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center pointer-events-none">
           <img
             src={tribe.image}
             alt={tribe.name}
@@ -144,16 +144,6 @@ export default function TribeFlankers({ selectedTribeId, onSelectTribe, isTimerR
             referrerPolicy="no-referrer"
           />
         </div>
-
-        {/* Tribe Title */}
-        <span className="font-display font-medium text-[10px] sm:text-xs tracking-wider uppercase block">
-          {tribe.name}
-        </span>
-        
-        {/* Dynamic State tag */}
-        <span className="text-[7.5px] font-mono tracking-widest text-zinc-500 uppercase mt-0.5 whitespace-nowrap block opacity-85 group-hover:opacity-100 transition-opacity">
-          {isSelected ? "Active Theme" : "Activate"}
-        </span>
 
         {/* Accent dot indicator */}
         {isSelected && (

@@ -62,6 +62,15 @@ export const TRIBES: Tribe[] = [
   },
 ];
 
+export const ALL_TRIBE: Tribe = {
+  id: "all",
+  name: "All Tribes",
+  image: "/tribes/guardians.png",
+  color: "amber",
+  glowColor: "rgba(245, 158, 11, 0.45)",
+  ambientText: "ALL TRIBES UNITED IN THE SURGE SURPLUS",
+};
+
 interface BackgroundManagerProps {
   onTribeChange: (tribe: Tribe) => void;
   isTimerRunning: boolean;
@@ -77,7 +86,7 @@ export default function BackgroundManager({
 }: BackgroundManagerProps) {
   const [showSelector, setShowSelector] = useState(false);
 
-  const activeTribe = TRIBES.find((t) => t.id === selectedTribeId) || TRIBES[0];
+  const activeTribe = selectedTribeId === "all" ? ALL_TRIBE : (TRIBES.find((t) => t.id === selectedTribeId) || TRIBES[0]);
 
   useEffect(() => {
     onTribeChange(activeTribe);
@@ -116,95 +125,48 @@ export default function BackgroundManager({
 
   return (
     <>
-      {/* 1. Backdrop Emblem Animation Layer: Orbiting all 6 Tribes simultaneously */}
+      {/* 1. Backdrop Emblem Animation Layer */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center select-none">
-        
-        {/* Large, slow rotating ambient back-glow behind the main screen space */}
+        {/* Orange Beach Sunset Tropical Gradient Background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#3a1503] via-[#200902] to-[#0a0301] -z-10" />
+
+        {/* Hot Orange Sun Setting at the Horizon */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[35vh] bg-gradient-to-t from-orange-500/25 via-amber-500/5 to-transparent rounded-t-[100%] blur-3xl pointer-events-none -z-10" />
+
+        {/* Bright Beach Sun Flare Core */}
         <motion.div
           animate={{
-            scale: [0.9, 1.1, 0.9],
-            opacity: [0.35, 0.55, 0.35],
+            scale: [1, 1.12, 1],
+            opacity: [0.25, 0.4, 0.25],
           }}
           transition={{
             duration: 8,
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute w-96 h-96 rounded-full filter blur-[120px]"
-          style={{ backgroundColor: activeTribe.glowColor }}
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-gradient-to-tr from-orange-500/40 via-amber-400/20 to-orange-600/10 filter blur-[85px] -z-10"
         />
 
-        {/* Orbit of all 6 tribes in an elegant cosmic star constellation */}
-        <div className="relative w-[340px] sm:w-[500px] md:w-[600px] h-[340px] sm:h-[500px] md:h-[600px] flex items-center justify-center">
-          
-          {/* Slower rotation ring containing all 6 emblems styled with low transparent watermarks */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{
-              duration: isTimerRunning ? 35 : 110, // Spin faster when timer is active!
-              repeat: Infinity,
-              ease: "linear",
-            }}
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            {TRIBES.map((tribe, index) => {
-              // Distribute evenly symmetrically in 6 coordinate points
-              const total = TRIBES.length;
-              const angleDeg = (index * 360) / total;
-              const radiusPercent = 42; // Distance from center
-              
-              const isSelected = tribe.id === selectedTribeId;
+        {/* Dynamic Warm Beach Sparkling Sand & Water Ripple light spots */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(249,115,22,0.06),transparent_40%),radial-gradient(circle_at_80%_70%,rgba(217,119,6,0.05),transparent_40%)] pointer-events-none -z-10" />
 
-              return (
-                <div
-                  key={tribe.id}
-                  className="absolute"
-                  style={{
-                    transform: `rotate(${angleDeg}deg) translateY(-${radiusPercent}%) rotate(-${angleDeg}deg)`,
-                  }}
-                >
-                  <motion.div
-                    // Individual float oscillations
-                    animate={{
-                      y: [-6, 6, -6],
-                      scale: isSelected ? [1.1, 1.15, 1.1] : [0.95, 1.02, 0.95],
-                    }}
-                    transition={{
-                      duration: 4 + (index % 3),
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="flex flex-col items-center justify-center transition-all duration-500"
-                  >
-                    <img
-                      src={tribe.image}
-                      alt={tribe.name}
-                      style={{
-                        borderColor: isSelected ? tribe.glowColor : "transparent",
-                      }}
-                      className={`w-14 sm:w-20 md:w-24 aspect-square object-contain transition-all duration-500 rounded-full p-1.5 ${
-                        isSelected 
-                          ? "opacity-[0.24] brightness-125 saturate-100 scale-110 drop-shadow-[0_0_15px_rgba(251,146,60,0.25)]" 
-                          : "opacity-[0.06] brightness-75 saturate-50 hover:opacity-[0.12]"
-                      }`}
-                      referrerPolicy="no-referrer"
-                    />
-                    {/* Tiny minimalist title tag below each watermark */}
-                    <span 
-                      className={`text-[8px] tracking-widest font-display uppercase mt-1 transition-opacity ${
-                        isSelected ? "text-zinc-400 font-medium opacity-60" : "text-zinc-600 opacity-20"
-                      }`}
-                    >
-                      {tribe.name}
-                    </span>
-                  </motion.div>
-                </div>
-              );
-            })}
-          </motion.div>
+        {/* Gentle Slow Rolling Stylized Beach Waves */}
+        <div className="absolute bottom-0 inset-x-0 h-28 opacity-15 pointer-events-none -z-10 select-none">
+          <svg className="absolute bottom-0 w-full h-full text-orange-400 fill-current" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path d="M0,224L120,218.7C240,213,480,203,720,213.3C960,224,1200,256,1320,272L1440,288L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+          </svg>
+          <svg className="absolute bottom-0 w-full h-4/5 text-amber-500 fill-current opacity-80" viewBox="0 0 1440 320" preserveAspectRatio="none">
+            <path d="M0,256L120,245.3C240,235,480,213,720,224C960,235,1200,277,1320,298.7L1440,320L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+          </svg>
+        </div>
 
-          {/* Centered dominant soft glowing background circle */}
-          <div className="absolute w-48 sm:w-64 h-48 sm:h-64 rounded-full border border-zinc-900/10 bg-zinc-950/20 backdrop-blur-[1px] pointer-events-none" />
+        {/* Top left corner elegant subtle palm leaf silhouette */}
+        <div className="absolute top-0 left-0 w-72 h-72 opacity-[0.06] text-orange-400 fill-current pointer-events-none -z-10">
+          <svg viewBox="0 0 100 100" className="w-full h-full rotate-45 scale-125 transform origin-top-left">
+            <path d="M10,10 Q25,35 60,45 M45,40 Q38,48 20,52 M40,35 Q30,42 12,42 M10,10 Q35,25 45,60 M40,45 Q48,38 52,20 M35,40 Q42,30 42,12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+            <path d="M0 0 L20 35 L45 55 L25 65 L12 45 Z" fill="currentColor" opacity="0.3" />
+            <path d="M0 0 L35 20 L55 45 L65 25 L45 12 Z" fill="currentColor" opacity="0.3" />
+          </svg>
         </div>
 
         {/* Floating Tribe Particles of ALL 6 tribal emblems rising from bottom up */}
@@ -236,11 +198,12 @@ export default function BackgroundManager({
       </div>
 
       {/* 2. Floating Dropdown Selector Trigger */}
-      <div className="absolute top-4 right-4 z-50">
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50">
         <div className="relative">
           <button
+            id="tribe-selector-trigger"
             onClick={() => setShowSelector(!showSelector)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 transition-all duration-300 text-xs text-zinc-300 hover:text-white cursor-pointer shadow-md select-none group"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800/80 hover:border-zinc-700 transition-all duration-300 text-xs text-zinc-300 hover:text-white cursor-pointer shadow-md select-none group whitespace-nowrap"
           >
             <Shield className="w-3.5 h-3.5 text-zinc-500 group-hover:text-amber-400 transition-colors" />
             <span className="font-display font-medium tracking-wide">
@@ -264,7 +227,7 @@ export default function BackgroundManager({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-2 w-52 bg-zinc-950/95 border border-zinc-900 p-1.5 rounded-2xl shadow-xl z-50 backdrop-blur-md"
+                  className="absolute left-1/2 -translate-x-1/2 mt-2 w-52 bg-zinc-950/95 border border-zinc-900 p-1.5 rounded-2xl shadow-xl z-50 backdrop-blur-md"
                 >
                   <div className="px-2 py-1.5 border-b border-zinc-900/50 mb-1">
                     <span className="text-[9px] font-display uppercase tracking-widest text-zinc-500">
@@ -272,6 +235,27 @@ export default function BackgroundManager({
                     </span>
                   </div>
                   <div className="space-y-0.5">
+                    {/* All Tribes premium selector */}
+                    <button
+                      onClick={() => {
+                        onSelectTribe("all");
+                        setShowSelector(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                        selectedTribeId === "all"
+                          ? "bg-zinc-900 text-white font-medium"
+                          : "text-zinc-400 hover:text-white hover:bg-zinc-900/40"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Sparkles className="w-5 h-5 text-amber-400" />
+                        <span className="font-display">All Tribes</span>
+                      </div>
+                      {selectedTribeId === "all" && (
+                        <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                      )}
+                    </button>
+
                     {TRIBES.map((tribe) => {
                       const isSelected = tribe.id === selectedTribeId;
                       return (

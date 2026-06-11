@@ -33,7 +33,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-between p-6 sm:p-8 md:p-12 font-sans overflow-hidden selection:bg-emerald-500/10 select-none relative">
+    <div className="min-h-screen bg-transparent text-zinc-100 flex flex-col items-center justify-between p-6 sm:p-8 md:p-12 font-sans overflow-hidden selection:bg-orange-600/20 select-none relative">
       
       {/* Decorative top header glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-72 h-40 bg-zinc-900/30 rounded-full blur-[80px] pointer-events-none" />
